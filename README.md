@@ -90,6 +90,14 @@ The Himax HM1092 IR sensor is present in ACPI (`HIMX1092:00`) but no driver bind
 
 The OEM kernel metapackage Dell's image installs, `linux-image-oem-24.04d`, now depends on `linux-image-generic-hwe-24.04`. The machine boots generic 7.0.0-42, not the 6.17 OEM kernel line the configurations were certified on.
 
+## Update, 2026-12-09: still no fix
+
+Nothing found as of 2026-12-09 says the faults above are fixed on Ubuntu. What has turned up since:
+
+- **Dell's own fix date (unconfirmed).** A review reports that Dell's KB article 000530045 lists a permanent Ubuntu audio update for the XPS 14 DA14260 and XPS 16 DA16260, targeted for **2026-12-29**, with two interim workarounds. I could not find Dell's page itself, so treat the date as reported, not confirmed ([WindowsForum review](https://windowsforum.com/news/dell-xps-14-da14260-ubuntu-review-panther-lake-performance-and-windows-11-trade-offs.453770/)).
+- **Speaker dropout traced to SoundWire.** Omarchy's hardware page for this laptop says intermittent one-sided speaker dropout comes from a SoundWire bus clash and parity errors on one of the two links, reported upstream to the SOF project as #10010. No fix is listed ([Omarchy: XPS 14 (2026)](https://omarchylinux.org/hardware/dell-xps-14-2026/)).
+- **Newer kernels regress audio.** On another distro, kernel 7.2.5 broke the screen backlight and USB audio volume on this model; booting 7.2.3 fixed both ([omarchy issue #12188](https://github.com/omacom/omarchy/issues/12188)).
+
 ## Bottom line
 
 Dell certified this laptop for Ubuntu and still sells it with Ubuntu. The image it ships can't decode video on its own GPU, can't detect headphones, and has no driver for its IR camera, and none of the updates available today fix any of that.
